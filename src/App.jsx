@@ -1,12 +1,44 @@
+import { useState,useEffect } from 'react';
 import './App.css';
-const App = () => {
-    // console.log(import.meta.env.VITE_APPWRITE_URL)
-  return (
-    <>
+import {  useDispatch } from "react-redux";
+import authService from "./Appwrite/auth"
+import { login,logout } from "./Store/authSlice";
+import  Header from "./Components/Header/Header";
+import  Footer  from "./Components/Footer/Footer";
 
-     <h1>HELLO JIIII </h1> 
-    </>
+const App = () => {
+   const[loading,setLoading]=useState(true);
+   const dispatch=useDispatch();
+   useEffect(()=>{
+    authService.getCurrentUser()
+    .then((userData)=>{
+      if(userData){
+        dispatch(login({userData}));
+      }
+      else{
+        dispatch(logout());
+   }
+    }
   )
+    .finally(()=>setLoading(false))
+   },[])
+
+  
+
+  
+
+
+  return !loading ? (
+  <div className="min-h-screen flex flex-col justify-between bg-gray-400">
+    <Header />
+    <main className="flex-grow flex items-center justify-center">
+      {/* <Outlet /> */}
+      <h1>HELLO JIIII</h1>
+    </main>
+    <Footer />
+  </div>
+) : null;
+
 }
 
 export default App
