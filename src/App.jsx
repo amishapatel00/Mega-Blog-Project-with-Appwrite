@@ -31,7 +31,7 @@ const App = () => {
   return !loading ? (
   <div className="min-h-screen flex flex-col justify-between bg-gray-400">
     <Header />
-    <main className="flex-grow flex items-center justify-center">
+    <main className="flex-wrap-grow flex items-center justify-center">
       {/* <Outlet /> */}
       <h1>HELLO JIIII</h1>
     </main>
